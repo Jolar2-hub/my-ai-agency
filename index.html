@@ -1,0 +1,1889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JolarAI — Your Business Runs. Even When You Don't.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,700;1,9..144,900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   RESET + BASE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: #0A0A0B;
+  color: #E2DDD6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   DESIGN TOKENS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+:root {
+  --accent:       #D4581A;
+  --accent-hi:    #F06A25;
+  --ink:          #0A0A0B;
+  --surface:      #111113;
+  --surface-2:    #18181C;
+  --surface-3:    #202026;
+  --border:       rgba(255,255,255,0.07);
+  --border-hi:    rgba(255,255,255,0.13);
+  --text-dim:     #8A847C;
+  --text-mid:     #B0A99F;
+  --nav-h:        60px;
+  --r:            14px;
+  --max:          1100px;
+  --gutter:       clamp(20px, 5vw, 72px);
+  --section-py:   clamp(80px, 11vw, 136px);
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   LAYOUT HELPERS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   REVEAL ANIMATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.r { opacity: 0; transform: translateY(24px); transition: opacity .55s ease, transform .55s ease; }
+.r.in { opacity: 1; transform: none; }
+.d1 { transition-delay: .08s; }
+.d2 { transition-delay: .16s; }
+.d3 { transition-delay: .24s; }
+.d4 { transition-delay: .32s; }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   NAV
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  height: var(--nav-h);
+  background: rgba(10,10,11,.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-wrap {
+  max-width: var(--max); margin: 0 auto;
+  padding: 0 var(--gutter);
+  height: 100%;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+}
+.nav-logo {
+  font-family: 'Fraunces', serif;
+  font-weight: 900;
+  font-size: 19px;
+  letter-spacing: -.02em;
+  color: #fff;
+  flex-shrink: 0;
+}
+.nav-logo em { font-style: normal; color: var(--accent); }
+.nav-links {
+  display: flex; align-items: center; gap: 28px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 13px; font-weight: 500;
+  color: var(--text-mid);
+  transition: color .18s;
+  white-space: nowrap;
+}
+.nav-links a:hover { color: #fff; }
+.nav-book {
+  flex-shrink: 0;
+  background: var(--accent);
+  color: #fff !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  padding: 8px 18px;
+  border-radius: 8px;
+  transition: background .18s, transform .18s !important;
+}
+.nav-book:hover { background: var(--accent-hi) !important; transform: translateY(-1px) !important; }
+/* Mobile nav */
+.nav-hamburger {
+  display: none;
+  background: none; border: none; cursor: pointer;
+  color: var(--text-mid); padding: 4px;
+  transition: color .18s;
+}
+.nav-hamburger:hover { color: #fff; }
+.mobile-nav {
+  display: none;
+  position: fixed; top: var(--nav-h); left: 0; right: 0; z-index: 199;
+  background: rgba(10,10,11,.97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 16px var(--gutter) 24px;
+  flex-direction: column; gap: 4px;
+}
+.mobile-nav.open { display: flex; }
+.mobile-nav a {
+  font-size: 16px; font-weight: 500;
+  color: var(--text-mid);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  transition: color .18s;
+}
+.mobile-nav a:last-child { border-bottom: none; }
+.mobile-nav a:hover { color: #fff; }
+.mobile-nav .mob-book {
+  margin-top: 8px;
+  background: var(--accent);
+  color: #fff;
+  text-align: center;
+  padding: 13px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 15px;
+  border-bottom: none;
+}
+.mobile-nav .mob-book:hover { background: var(--accent-hi); }
+/* Nav active state */
+.nav-links a.active { color: #fff; }
+@media (max-width: 680px) {
+  .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   HERO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+#hero {
+  min-height: 100svh;
+  padding-top: var(--nav-h);
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Layered mesh */
+.hero-mesh {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 65% 60% at 12% 18%, rgba(212,88,26,.28) 0%, transparent 65%),
+    radial-gradient(ellipse 45% 55% at 88% 78%, rgba(180,60,10,.18) 0%, transparent 60%),
+    radial-gradient(ellipse 75% 35% at 55% 105%, rgba(90,35,5,.35) 0%, transparent 55%),
+    linear-gradient(175deg, #0c0a08 0%, #0A0A0B 45%, #0b0908 100%);
+}
+
+/* Drifting blobs — transform only, no filter animation */
+.blob {
+  position: absolute; border-radius: 50%;
+  filter: blur(90px);
+  pointer-events: none; will-change: transform;
+}
+.b1 {
+  width: 560px; height: 560px; opacity: .16;
+  background: radial-gradient(circle, #D4581A 0%, #8B2E00 100%);
+  top: -160px; left: -120px;
+  animation: b1 20s ease-in-out infinite;
+}
+.b2 {
+  width: 400px; height: 400px; opacity: .12;
+  background: radial-gradient(circle, #F06A25 0%, #D4581A 100%);
+  bottom: -80px; right: -60px;
+  animation: b2 25s ease-in-out infinite;
+}
+.b3 {
+  width: 280px; height: 280px; opacity: .08;
+  background: #FF9050;
+  top: 45%; left: 52%;
+  animation: b3 17s ease-in-out infinite;
+}
+@keyframes b1 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(48px,36px) scale(1.07)} }
+@keyframes b2 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(-36px,-48px) scale(1.05)} }
+@keyframes b3 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(24px,-28px)} }
+
+.hero-body {
+  position: relative; z-index: 2; width: 100%;
+  padding: clamp(60px,10vw,110px) 0;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 56px;
+  align-items: center;
+}
+
+/* Eyebrow pill */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 5px 12px 5px 8px;
+  border: 1px solid rgba(212,88,26,.3);
+  border-radius: 100px;
+  background: rgba(212,88,26,.08);
+  font-size: 11.5px; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 22px;
+}
+.eyebrow-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent);
+  animation: pd 2.2s ease-in-out infinite;
+}
+@keyframes pd { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.65)} }
+
+h1 {
+  font-family: 'Fraunces', serif;
+  font-weight: 900;
+  font-size: clamp(54px, 6.8vw, 100px);
+  line-height: .93;
+  letter-spacing: -.035em;
+  color: #fff;
+  margin-bottom: 26px;
+}
+h1 em { font-style: italic; color: var(--accent); font-weight: 300; }
+
+/* Swash underline */
+.swash {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+.swash svg {
+  position: absolute;
+  left: 0; bottom: -10px;
+  width: 100%; height: auto;
+  overflow: visible;
+  pointer-events: none;
+}
+.swash-path {
+  stroke-dasharray: 320;
+  stroke-dashoffset: 320;
+  animation: draw-swash .7s cubic-bezier(.4,0,.2,1) .55s forwards;
+}
+@keyframes draw-swash { to { stroke-dashoffset: 0; } }
+
+.hero-sub {
+  font-size: clamp(15px,1.5vw,17.5px);
+  color: var(--text-mid);
+  line-height: 1.7;
+  max-width: 430px;
+  margin-bottom: 38px;
+}
+
+.hero-ctas {
+  display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+}
+.btn-fill {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 14.5px; font-weight: 600;
+  padding: 13px 26px;
+  border-radius: 10px;
+  box-shadow: 0 6px 28px rgba(212,88,26,.38);
+  transition: background .18s, transform .18s, box-shadow .18s;
+}
+.btn-fill:hover { background: var(--accent-hi); transform: translateY(-2px); box-shadow: 0 10px 36px rgba(212,88,26,.48); }
+.btn-text {
+  font-size: 14px; font-weight: 500;
+  color: var(--text-mid);
+  display: flex; align-items: center; gap: 6px;
+  transition: color .18s;
+}
+.btn-text:hover { color: #fff; }
+.btn-text svg { transition: transform .18s; }
+.btn-text:hover svg { transform: translateX(4px); }
+
+/* ── Frosted glass card ── */
+.glass-card {
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 20px;
+  padding: 32px;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 28px 72px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06);
+}
+.card-eyebrow {
+  font-size: 10px; font-weight: 600;
+  letter-spacing: .16em; text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 24px;
+}
+.stat-stack { display: flex; flex-direction: column; gap: 0; }
+.stat {
+  display: flex; align-items: flex-start; gap: 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+.stat:first-child { padding-top: 0; }
+.stat:last-child { border-bottom: none; padding-bottom: 0; }
+.stat-ico {
+  width: 38px; height: 38px; flex-shrink: 0;
+  border-radius: 10px;
+  background: rgba(212,88,26,.1);
+  border: 1px solid rgba(212,88,26,.18);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--accent);
+}
+.stat-n {
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 30px; line-height: 1;
+  color: #fff;
+  letter-spacing: -.02em;
+  margin-bottom: 4px;
+}
+.stat-l { font-size: 13px; color: var(--text-mid); line-height: 1.45; }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   SECTION SHARED
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+section { padding: var(--section-py) 0; }
+.sec-head { text-align: center; margin-bottom: clamp(48px,7vw,80px); }
+.tag {
+  display: inline-block;
+  font-size: 10.5px; font-weight: 600;
+  letter-spacing: .16em; text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-weight: 900;
+  font-size: clamp(34px,4.2vw,58px);
+  line-height: 1.02; letter-spacing: -.025em;
+  color: #fff;
+  margin-bottom: 16px;
+}
+h2 em { font-style: italic; font-weight: 300; color: var(--accent); }
+.sec-sub {
+  font-size: 16.5px; color: var(--text-mid);
+  max-width: 500px; margin: 0 auto;
+  line-height: 1.65;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   NUMBERS BAND
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.numbers-band {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 52px 0;
+}
+.numbers-grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.num-item {
+  flex: 1;
+  text-align: center;
+}
+.num-val {
+  font-family: 'Fraunces', serif;
+  font-weight: 900;
+  font-size: clamp(44px, 5vw, 72px);
+  line-height: 1;
+  letter-spacing: -.04em;
+  color: #fff;
+  margin-bottom: 8px;
+}
+.num-sup {
+  font-size: .55em;
+  letter-spacing: -.01em;
+  color: var(--accent);
+  vertical-align: baseline;
+  font-weight: 900;
+}
+.num-label {
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.4;
+  max-width: 140px;
+  margin: 0 auto;
+}
+.num-divider {
+  width: 1px;
+  height: 56px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+@media (max-width: 680px) {
+  .numbers-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .num-divider { display: none; }
+  .num-item {
+    padding: 28px 16px;
+    border: 1px solid var(--border);
+    margin: -1px 0 0 -1px;
+  }
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   HOW IT WORKS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+#how { background: var(--surface); }
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  position: relative;
+}
+.steps::before {
+  content: '';
+  position: absolute;
+  top: 52px; left: calc(33.33% + 24px); right: calc(33.33% + 24px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: .3;
+}
+.step {
+  padding: 40px 32px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  transition: background .2s;
+  position: relative;
+}
+.step:not(:last-child) { border-right: none; }
+.step:first-child { border-radius: var(--r) 0 0 var(--r); }
+.step:last-child { border-radius: 0 var(--r) var(--r) 0; }
+.step:hover { background: var(--surface-2); }
+.step-num {
+  font-family: 'Fraunces', serif;
+  font-size: 72px; font-weight: 900;
+  line-height: 1; letter-spacing: -.04em;
+  color: rgba(212,88,26,.1);
+  margin-bottom: 16px;
+}
+.step-icon {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  background: rgba(212,88,26,.09);
+  border: 1px solid rgba(212,88,26,.18);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+h3 {
+  font-family: 'Fraunces', serif;
+  font-weight: 700; font-size: 21px;
+  color: #fff; margin-bottom: 10px;
+  letter-spacing: -.01em;
+}
+.step p { font-size: 14px; color: var(--text-mid); line-height: 1.65; }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   PRICING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+#pricing { background: var(--ink); }
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 16px;
+  align-items: start;
+}
+.plan {
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 34px 28px;
+  background: var(--surface);
+  transition: transform .2s, box-shadow .2s;
+}
+.plan:hover:not(.featured) { transform: translateY(-4px); box-shadow: 0 20px 52px rgba(0,0,0,.4); }
+.plan.featured {
+  border-color: rgba(212,88,26,.5);
+  background: linear-gradient(155deg, rgba(212,88,26,.1) 0%, var(--surface) 55%);
+  box-shadow: 0 0 0 1px rgba(212,88,26,.25), 0 28px 72px rgba(212,88,26,.14);
+  transform: translateY(-6px);
+}
+.plan.featured:hover { transform: translateY(-10px); box-shadow: 0 0 0 1px rgba(212,88,26,.35), 0 36px 80px rgba(212,88,26,.2); }
+.badge {
+  display: inline-block;
+  font-size: 10px; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase;
+  background: var(--accent);
+  color: #fff;
+  padding: 4px 10px; border-radius: 20px;
+  margin-bottom: 18px;
+}
+.plan-tier {
+  font-size: 12px; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 8px;
+}
+.plan-price {
+  font-family: 'Fraunces', serif;
+  font-weight: 900; font-size: 54px; line-height: 1;
+  color: #fff; letter-spacing: -.035em;
+  margin-bottom: 4px;
+}
+.plan-price sup { font-size: 22px; vertical-align: super; }
+.plan-mo { font-size: 13px; color: var(--text-dim); margin-bottom: 24px; }
+.plan-rule { height: 1px; background: var(--border); margin-bottom: 22px; }
+.feat-list { list-style: none; display: flex; flex-direction: column; gap: 11px; margin-bottom: 28px; }
+.feat-list li {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 13.5px; color: var(--text-mid); line-height: 1.4;
+}
+.feat-list li svg { flex-shrink: 0; margin-top: 1px; }
+.feat-list li.off { opacity: .35; }
+.plan-btn {
+  display: block; width: 100%;
+  padding: 12px; border-radius: 10px;
+  font-size: 14px; font-weight: 600;
+  text-align: center;
+  transition: background .18s, border-color .18s, transform .18s;
+}
+.plan-btn.outline {
+  border: 1px solid var(--border-hi);
+  color: var(--text-mid);
+}
+.plan-btn.outline:hover { border-color: rgba(255,255,255,.25); color: #fff; transform: translateY(-1px); }
+.plan-btn.solid {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 4px 22px rgba(212,88,26,.32);
+}
+.plan-btn.solid:hover { background: var(--accent-hi); transform: translateY(-2px); }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   TESTIMONIALS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+#testi { background: var(--surface); }
+
+.testi-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 16px;
+}
+.tcard {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  transition: transform .2s, box-shadow .2s;
+}
+.tcard:hover { transform: translateY(-4px); box-shadow: 0 16px 44px rgba(0,0,0,.35); }
+.stars { display: flex; gap: 3px; color: var(--accent); margin-bottom: 16px; }
+blockquote {
+  font-size: 14.5px; color: #CCC7BF;
+  line-height: 1.68; font-style: italic;
+  margin-bottom: 22px;
+}
+.tauthor { display: flex; align-items: center; gap: 11px; }
+.avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  font-size: 13px; font-weight: 700; color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.a-o { background: linear-gradient(135deg,#D4581A,#8B2E00); }
+.a-b { background: linear-gradient(135deg,#2563EB,#1E40AF); }
+.a-g { background: linear-gradient(135deg,#059669,#047857); }
+.tname { font-size: 13.5px; font-weight: 600; color: #fff; }
+.trole { font-size: 12px; color: var(--text-dim); margin-top: 1px; }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   CONTACT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+#contact { background: var(--ink); }
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px;
+  align-items: start;
+}
+.contact-left h2 { text-align: left; }
+.contact-left .sec-sub { text-align: left; margin: 0 0 36px; max-width: 380px; }
+
+.perks { display: flex; flex-direction: column; gap: 18px; }
+.perk { display: flex; align-items: flex-start; gap: 14px; }
+.perk-ico {
+  width: 38px; height: 38px; flex-shrink: 0;
+  border-radius: 10px;
+  background: rgba(212,88,26,.09);
+  border: 1px solid rgba(212,88,26,.16);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--accent);
+}
+.perk-copy { font-size: 14px; color: var(--text-mid); line-height: 1.55; }
+.perk-copy strong { display: block; color: #fff; font-weight: 600; margin-bottom: 2px; font-size: 14.5px; }
+
+.form-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 36px;
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.fg { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+label { font-size: 12.5px; font-weight: 500; color: var(--text-dim); }
+input, select, textarea {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 11px 14px;
+  font-size: 14px;
+  font-family: 'Inter', sans-serif;
+  color: #fff;
+  width: 100%;
+  outline: none;
+  transition: border-color .18s, box-shadow .18s;
+  appearance: none;
+}
+input::placeholder, textarea::placeholder { color: var(--text-dim); }
+input:focus, select:focus, textarea:focus {
+  border-color: rgba(212,88,26,.45);
+  box-shadow: 0 0 0 3px rgba(212,88,26,.09);
+}
+select { cursor: pointer; }
+textarea { resize: vertical; min-height: 96px; }
+.btn-submit {
+  display: block; width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 15px; font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  border: none; cursor: pointer;
+  margin-top: 18px;
+  transition: background .18s, transform .18s;
+  box-shadow: 0 4px 24px rgba(212,88,26,.3);
+}
+.btn-submit:hover { background: var(--accent-hi); transform: translateY(-2px); }
+.btn-submit:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+.field-error { font-size: 11.5px; color: #f87171; margin-top: 4px; display: none; }
+.field-error.show { display: block; }
+input.err, select.err, textarea.err { border-color: rgba(248,113,113,.5); }
+.form-success {
+  display: none; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 48px 32px; gap: 16px;
+}
+.form-success.show { display: flex; }
+.success-ico {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: rgba(212,88,26,.12);
+  border: 1px solid rgba(212,88,26,.3);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--accent);
+}
+.success-title { font-family: 'Fraunces', serif; font-size: 24px; font-weight: 700; color: #fff; }
+.success-sub { font-size: 14.5px; color: var(--text-mid); line-height: 1.6; max-width: 300px; }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   FOOTER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 28px var(--gutter);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  flex-wrap: wrap;
+  max-width: calc(var(--max) + var(--gutter) * 2);
+  margin: 0 auto;
+}
+.foot-logo { font-family: 'Fraunces', serif; font-weight: 900; font-size: 17px; color: #fff; }
+.foot-logo em { font-style: normal; color: var(--accent); }
+.foot-copy { font-size: 12.5px; color: var(--text-dim); }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   RESPONSIVE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .glass-card { display: none; }
+  .steps { grid-template-columns: 1fr; }
+  .step:first-child { border-radius: var(--r) var(--r) 0 0; }
+  .step:last-child { border-radius: 0 0 var(--r) var(--r); }
+  .step:not(:last-child) { border-right: 1px solid var(--border); border-bottom: none; }
+  .steps::before { display: none; }
+  .pricing-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+  .plan.featured { transform: none; }
+  .testi-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+  .form-row { grid-template-columns: 1fr; }
+  footer { justify-content: center; text-align: center; }
+}
+@media (max-width: 480px) {
+  .hero-ctas { flex-direction: column; align-items: flex-start; }
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   SCROLL PROGRESS BAR
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+#progress-bar {
+  position: fixed; top: 0; left: 0; z-index: 300;
+  height: 3px; width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-hi));
+  transition: width .1s linear;
+  pointer-events: none;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   NAV BUTTON PULSE + SHINE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.nav-book {
+  position: relative; overflow: hidden;
+  animation: nav-pulse 3s ease-in-out infinite;
+}
+@keyframes nav-pulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(212,88,26,0); }
+  50%      { box-shadow: 0 0 0 5px rgba(212,88,26,.22); }
+}
+.nav-book::after {
+  content: '';
+  position: absolute; top: 0; left: -100%; width: 60%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.25), transparent);
+  animation: shine 3.5s ease-in-out infinite;
+}
+@keyframes shine { 0%,60%{left:-100%} 80%{left:130%} 100%{left:130%} }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   HERO IMAGE FRAME
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.hero-img-frame {
+  position: relative;
+  border-radius: 20px;
+  overflow: visible;
+}
+.hero-img-wrap {
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 4/5;
+  background: linear-gradient(145deg, #2a1208 0%, #1a0c05 60%, #2d1a08 100%);
+  box-shadow: 0 32px 80px rgba(0,0,0,.6);
+}
+.hero-img-wrap img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.04) translateY(var(--parallax-y, 0px));
+  transition: transform .1s linear;
+  will-change: transform;
+}
+/* Fallback: warm gradient shows if image fails */
+.hero-img-wrap::before {
+  content: '';
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(160deg, rgba(212,88,26,.18) 0%, transparent 60%),
+              linear-gradient(0deg, rgba(10,10,11,.55) 0%, transparent 50%);
+  pointer-events: none;
+}
+/* Floating booking card pinned to corner */
+.hero-booking-badge {
+  position: absolute;
+  bottom: -20px; left: -24px;
+  z-index: 10;
+  background: rgba(17,17,19,.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 14px;
+  padding: 16px 20px;
+  display: flex; align-items: center; gap: 12px;
+  box-shadow: 0 16px 48px rgba(0,0,0,.5);
+  min-width: 200px;
+}
+.badge-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: #22c55e;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 3px rgba(34,197,94,.2);
+  animation: live-pulse 2s ease-in-out infinite;
+}
+@keyframes live-pulse {
+  0%,100%{ box-shadow: 0 0 0 3px rgba(34,197,94,.2); }
+  50%     { box-shadow: 0 0 0 7px rgba(34,197,94,.08); }
+}
+.badge-text { line-height: 1.35; }
+.badge-text strong { display: block; font-size: 13px; font-weight: 600; color: #fff; }
+.badge-text span { font-size: 11.5px; color: var(--text-dim); }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   HERO GRID UPDATE (with image)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.hero-grid { grid-template-columns: 1fr 420px !important; }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   BOBBING STEP ICONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.step-icon { animation: bob 3s ease-in-out infinite; }
+.step:nth-child(2) .step-icon { animation-delay: .4s; }
+.step:nth-child(3) .step-icon { animation-delay: .8s; }
+@keyframes bob {
+  0%,100%{ transform: translateY(0); }
+  50%    { transform: translateY(-5px); }
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   DRAW-ON CHECKMARKS (pricing)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.feat-list li svg path.ck {
+  stroke-dasharray: 20;
+  stroke-dashoffset: 20;
+  transition: stroke-dashoffset .4s ease;
+}
+.plan.revealed .feat-list li:nth-child(1) svg path.ck { stroke-dashoffset:0; transition-delay:.05s }
+.plan.revealed .feat-list li:nth-child(2) svg path.ck { stroke-dashoffset:0; transition-delay:.15s }
+.plan.revealed .feat-list li:nth-child(3) svg path.ck { stroke-dashoffset:0; transition-delay:.25s }
+.plan.revealed .feat-list li:nth-child(4) svg path.ck { stroke-dashoffset:0; transition-delay:.35s }
+.plan.revealed .feat-list li:nth-child(5) svg path.ck { stroke-dashoffset:0; transition-delay:.45s }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   FEATURED PLAN "BREATHE"
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.plan.featured {
+  animation: breathe 4s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%,100%{ box-shadow: 0 0 0 1px rgba(212,88,26,.25), 0 28px 72px rgba(212,88,26,.14); }
+  50%    { box-shadow: 0 0 0 1px rgba(212,88,26,.45), 0 28px 80px rgba(212,88,26,.28); }
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   BUTTON SPARKLE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.btn-fill, .btn-submit, .plan-btn.solid {
+  position: relative; overflow: hidden;
+}
+.btn-fill::before, .btn-submit::before, .plan-btn.solid::before {
+  content: '';
+  position: absolute; top: 50%; left: 50%;
+  width: 0; height: 0;
+  background: rgba(255,255,255,.18);
+  border-radius: 50%;
+  transform: translate(-50%,-50%);
+  transition: width .5s ease, height .5s ease, opacity .5s ease;
+  opacity: 0;
+}
+.btn-fill:hover::before, .btn-submit:hover::before, .plan-btn.solid:hover::before {
+  width: 300px; height: 300px; opacity: 1;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   OFFER BAND
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.offer-band {
+  background: linear-gradient(90deg, #8B2E00, var(--accent), #8B2E00);
+  background-size: 200% 100%;
+  padding: 18px var(--gutter);
+  text-align: center;
+}
+.offer-inner {
+  max-width: var(--max); margin: 0 auto;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  flex-wrap: wrap;
+}
+.offer-tag {
+  display: inline-block;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 20px;
+  padding: 3px 10px;
+  font-size: 11px; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: #fff;
+}
+.offer-copy {
+  font-size: 15px; font-weight: 600; color: #fff;
+}
+.offer-copy em { font-style: normal; text-decoration: underline; text-decoration-thickness: 1px; }
+.offer-cta {
+  background: #fff;
+  color: var(--accent);
+  font-size: 13px; font-weight: 700;
+  padding: 7px 16px;
+  border-radius: 8px;
+  transition: opacity .18s, transform .18s;
+  white-space: nowrap;
+}
+.offer-cta:hover { opacity: .9; transform: translateY(-1px); }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   GUARANTEE SECTION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+#guarantee {
+  padding: var(--section-py) 0;
+  background: var(--surface);
+}
+.guarantee-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+.guarantee-badge {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  width: 220px; height: 220px;
+  border-radius: 50%;
+  border: 2px solid rgba(212,88,26,.35);
+  background: radial-gradient(circle, rgba(212,88,26,.1) 0%, transparent 70%);
+  text-align: center;
+  margin: 0 auto;
+  box-shadow: 0 0 60px rgba(212,88,26,.12);
+}
+.guarantee-badge-num {
+  font-family: 'Fraunces', serif;
+  font-weight: 900; font-size: 56px; line-height: 1;
+  color: var(--accent);
+}
+.guarantee-badge-label {
+  font-size: 11px; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--text-mid);
+  margin-top: 4px;
+}
+.guarantee-right h2 { text-align: left; }
+.guarantee-right .sec-sub { text-align: left; margin: 0 0 24px; }
+.guarantee-points { display: flex; flex-direction: column; gap: 14px; }
+.gpt {
+  display: flex; align-items: flex-start; gap: 12px;
+  font-size: 14.5px; color: var(--text-mid); line-height: 1.5;
+}
+.gpt svg { flex-shrink: 0; margin-top: 1px; color: var(--accent); }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   FAQ SECTION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+#faq { padding: var(--section-py) 0; background: var(--ink); }
+.faq-list {
+  max-width: 720px; margin: 0 auto;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.faq-item {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface);
+  transition: border-color .2s;
+}
+.faq-item:hover { border-color: var(--border-hi); }
+.faq-q {
+  width: 100%; background: none; border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 22px 24px;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px; font-weight: 600; color: #fff;
+  text-align: left;
+}
+.faq-q svg { flex-shrink: 0; color: var(--accent); transition: transform .25s ease; }
+.faq-item.open .faq-q svg { transform: rotate(45deg); }
+.faq-a {
+  max-height: 0; overflow: hidden;
+  transition: max-height .3s ease, padding .3s ease;
+  padding: 0 24px;
+}
+.faq-item.open .faq-a { max-height: 300px; padding: 0 24px 22px; }
+.faq-a p { font-size: 14.5px; color: var(--text-mid); line-height: 1.7; }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   STICKY BOTTOM BAR
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+#sticky-bar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 199;
+  background: rgba(17,17,19,.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid rgba(212,88,26,.25);
+  padding: 14px var(--gutter);
+  transform: translateY(100%);
+  transition: transform .4s cubic-bezier(.4,0,.2,1);
+}
+#sticky-bar.visible { transform: translateY(0); }
+.sticky-inner {
+  max-width: var(--max); margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  flex-wrap: wrap;
+}
+.sticky-urgency {
+  display: flex; align-items: center; gap: 10px;
+}
+.urgency-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #ef4444;
+  animation: live-pulse 1.5s ease-in-out infinite;
+}
+.urgency-text { font-size: 14px; color: var(--text-mid); }
+.urgency-text strong { color: #fff; }
+.sticky-btn {
+  background: var(--accent);
+  color: #fff;
+  font-size: 14px; font-weight: 600;
+  padding: 10px 22px;
+  border-radius: 9px;
+  transition: background .18s, transform .18s;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 4px 20px rgba(212,88,26,.35);
+}
+.sticky-btn:hover { background: var(--accent-hi); transform: translateY(-1px); }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   SLIDE-IN NUDGE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+#nudge {
+  position: fixed; bottom: 80px; right: 24px; z-index: 198;
+  background: var(--surface-2);
+  border: 1px solid rgba(212,88,26,.35);
+  border-radius: 14px;
+  padding: 20px 20px 18px;
+  width: 280px;
+  box-shadow: 0 16px 48px rgba(0,0,0,.5);
+  transform: translateX(340px);
+  transition: transform .45s cubic-bezier(.4,0,.2,1);
+}
+#nudge.show { transform: translateX(0); }
+.nudge-close {
+  position: absolute; top: 10px; right: 12px;
+  background: none; border: none; cursor: pointer;
+  color: var(--text-dim); font-size: 18px; line-height: 1;
+  padding: 2px 6px;
+  transition: color .18s;
+}
+.nudge-close:hover { color: #fff; }
+.nudge-tag {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 8px;
+}
+.nudge-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 700; font-size: 18px;
+  color: #fff; line-height: 1.2; margin-bottom: 8px;
+}
+.nudge-sub { font-size: 13px; color: var(--text-mid); line-height: 1.5; margin-bottom: 14px; }
+.nudge-btn {
+  display: block; width: 100%;
+  background: var(--accent); color: #fff;
+  font-size: 13.5px; font-weight: 600;
+  padding: 10px; border-radius: 9px;
+  text-align: center;
+  transition: background .18s;
+}
+.nudge-btn:hover { background: var(--accent-hi); }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   RESPONSIVE ADDITIONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr !important; }
+  .hero-img-frame { display: none; }
+  .guarantee-wrap { grid-template-columns: 1fr; gap: 40px; }
+  .guarantee-right h2 { text-align: center; }
+  .guarantee-right .sec-sub { text-align: center; }
+}
+@media (max-width: 600px) {
+  #nudge { width: calc(100vw - 32px); right: 16px; bottom: 90px; }
+  .sticky-urgency { display: none; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- SCROLL PROGRESS -->
+<div id="progress-bar"></div>
+
+<!-- STICKY BOTTOM BAR -->
+<div id="sticky-bar">
+  <div class="sticky-inner">
+    <div class="sticky-urgency">
+      <div class="urgency-dot"></div>
+      <div class="urgency-text"><strong>Only 3 slots left this week.</strong> Next availability opens Monday.</div>
+    </div>
+    <a href="#contact" class="sticky-btn">Book my free call →</a>
+  </div>
+</div>
+
+<!-- SLIDE-IN NUDGE -->
+<div id="nudge">
+  <button class="nudge-close" id="nudge-close" aria-label="Dismiss">×</button>
+  <div class="nudge-tag">Still deciding?</div>
+  <div class="nudge-title">$20 off your first month</div>
+  <p class="nudge-sub">Book a call this week and lock in $20 off. Applies to any plan.</p>
+  <a href="#contact" class="nudge-btn">Claim the discount</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-wrap">
+    <a href="#hero" class="nav-logo">Jolar<em>AI</em></a>
+    <ul class="nav-links">
+      <li><a href="#how" data-nav="how">How it works</a></li>
+      <li><a href="#pricing" data-nav="pricing">Pricing</a></li>
+      <li><a href="#testi" data-nav="testi">Results</a></li>
+      <li><a href="#contact" class="nav-book" data-nav="contact">Book now</a></li>
+    </ul>
+    <button class="nav-hamburger" id="hamburger" aria-label="Open menu">
+      <svg id="ham-icon" width="22" height="22" viewBox="0 0 22 22" fill="none">
+        <rect y="4" width="22" height="2" rx="1" fill="currentColor"/>
+        <rect y="10" width="22" height="2" rx="1" fill="currentColor"/>
+        <rect y="16" width="22" height="2" rx="1" fill="currentColor"/>
+      </svg>
+      <svg id="close-icon" width="22" height="22" viewBox="0 0 22 22" fill="none" style="display:none">
+        <path d="M4 4l14 14M18 4L4 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE NAV DRAWER -->
+<div class="mobile-nav" id="mobile-nav">
+  <a href="#how" class="mob-link">How it works</a>
+  <a href="#pricing" class="mob-link">Pricing</a>
+  <a href="#testi" class="mob-link">Results</a>
+  <a href="#contact" class="mob-book">Book now</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-mesh">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+  </div>
+  <div class="hero-body">
+    <div class="wrap">
+      <div class="hero-grid">
+
+        <div>
+          <div class="eyebrow r">
+            <span class="eyebrow-dot"></span>
+            AI Automation · Nashville, TN
+          </div>
+          <h1 class="r d1">Your leads get<br><span class="swash">followed up.<svg viewBox="0 0 260 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path class="swash-path" d="M4 13 C 40 4, 80 17, 130 10 S 210 3, 256 11" stroke="#D4581A" stroke-width="3.5" stroke-linecap="round" fill="none"/></svg></span><br><em>Every single one.</em></h1>
+          <p class="hero-sub r d2">
+            Plumbers and junk removal crews lose 30–40% of jobs because no one called back in time. We build AI systems that respond in under 15 minutes — automatically, 24/7, without you touching a phone.
+          </p>
+          <div class="hero-ctas r d3">
+            <a href="#contact" class="btn-fill">
+              Book a free call
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#how" class="btn-text">
+              See how it works
+              <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M3 7.5h9M8 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero image -->
+        <div class="hero-img-frame r d2">
+          <div class="hero-img-wrap" id="hero-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=900&q=80&auto=format&fit=crop"
+              alt="Plumber working on pipes"
+              id="hero-img"
+              loading="eager"
+              onerror="this.style.display='none'"
+            >
+          </div>
+          <div class="hero-booking-badge">
+            <div class="badge-dot"></div>
+            <div class="badge-text">
+              <strong>3 spots left this week</strong>
+              <span>Free 30-min audit call</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Frosted card -->
+        <div class="glass-card r d2" style="display:none">
+          <div class="card-eyebrow">What this does for your business</div>
+          <div class="stat-stack">
+            <div class="stat">
+              <div class="stat-ico">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="6.5" stroke="currentColor" stroke-width="1.5"/><path d="M9 5.5V9l2.5 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </div>
+              <div>
+                <div class="stat-n">15 min</div>
+                <div class="stat-l">Lead response time vs. 4+ hours without automation</div>
+              </div>
+            </div>
+            <div class="stat">
+              <div class="stat-ico">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2.5 12l4-4.5 3 3 4-5.5 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div>
+                <div class="stat-n">3–5×</div>
+                <div class="stat-l">More volume handled without adding a single hire</div>
+              </div>
+            </div>
+            <div class="stat">
+              <div class="stat-ico">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2.5v13M5 6.5l4-4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div>
+                <div class="stat-n">40–60%</div>
+                <div class="stat-l">Reduction in operational costs for SMBs using AI</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NUMBERS BAND -->
+<div class="numbers-band">
+  <div class="wrap">
+    <div class="numbers-grid">
+      <div class="num-item">
+        <div class="num-val">900<span class="num-sup">+</span></div>
+        <div class="num-label">Leads captured for clients</div>
+      </div>
+      <div class="num-divider"></div>
+      <div class="num-item">
+        <div class="num-val">4.9<span class="num-sup">★</span></div>
+        <div class="num-label">Average client rating</div>
+      </div>
+      <div class="num-divider"></div>
+      <div class="num-item">
+        <div class="num-val">7<span class="num-sup"> days</span></div>
+        <div class="num-label">Average time to go live</div>
+      </div>
+      <div class="num-divider"></div>
+      <div class="num-item">
+        <div class="num-val">15<span class="num-sup"> min</span></div>
+        <div class="num-label">Lead response time, automated</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag r">How it works</div>
+      <h2 class="r d1">Done in days.<br><em>Not months.</em></h2>
+      <p class="sec-sub r d2">You don't touch the tech. We build it, test it, and hand it to you running.</p>
+    </div>
+    <div class="steps">
+
+      <div class="step r">
+        <div class="step-num">01</div>
+        <div class="step-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2.5a7.5 7.5 0 100 15 7.5 7.5 0 000-15z" stroke="currentColor" stroke-width="1.5"/><path d="M10 6v4.5l3 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Audit call</h3>
+        <p>One 30-minute call. We map where your leads go cold and where your time gets eaten. You get a plain breakdown of the highest-leverage fix — no jargon.</p>
+      </div>
+
+      <div class="step r d1">
+        <div class="step-num">02</div>
+        <div class="step-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="5.5" height="5.5" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="11.5" y="3" width="5.5" height="5.5" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="11.5" width="5.5" height="5.5" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="11.5" y="11.5" width="5.5" height="5.5" rx="1.5" stroke="currentColor" stroke-width="1.5"/></svg>
+        </div>
+        <h3>We build it</h3>
+        <p>AI follow-up texts, lead capture, job reminders, customer onboarding — custom built for your business. Deployed on your stack. You don't touch a line of code.</p>
+      </div>
+
+      <div class="step r d2">
+        <div class="step-num">03</div>
+        <div class="step-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10.5l5 5 7.5-9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>You close more jobs</h3>
+        <p>Every lead gets a reply. Every customer feels taken care of. Your close rate goes up. Your phone stops being the bottleneck. You get your evenings back.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag r">Pricing</div>
+      <h2 class="r d1">Flat rate.<br><em>No surprises.</em></h2>
+      <p class="sec-sub r d2">Less than one bad hire. Month-to-month. Cancel anytime.</p>
+    </div>
+    <div class="pricing-grid">
+
+      <!-- Starter -->
+      <div class="plan r">
+        <div class="plan-tier">Starter</div>
+        <div class="plan-price"><sup>$</sup>497</div>
+        <div class="plan-mo">/ month</div>
+        <div class="plan-rule"></div>
+        <ul class="feat-list">
+          <li>
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path class="ck" d="M2.5 7.5l3.5 3.5 6.5-7" stroke="#D4581A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            AI SMS follow-up — up to 150 leads/mo
+          </li>
+          <li>
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path class="ck" d="M2.5 7.5l3.5 3.5 6.5-7" stroke="#D4581A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            1 automated workflow
+          </li>
+          <li>
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path class="ck" d="M2.5 7.5l3.5 3.5 6.5-7" stroke="#D4581A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Monthly performance report
+          </li>
+          <li class="off">
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M3.5 11.5l8-8M3.5 3.5l8 8" stroke="#8A847C" stroke-width="1.4" stroke-linecap="round"/></svg>
+            Priority support
+          </li>
+          <li class="off">
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M3.5 11.5l8-8M3.5 3.5l8 8" stroke="#8A847C" stroke-width="1.4" stroke-linecap="round"/></svg>
+            Custom integrations
+          </li>
+        </ul>
+        <a href="#contact" class="plan-btn outline">Get started</a>
+      </div>
+
+      <!-- Growth (featured) -->
+      <div class="plan featured r d1">
+        <div class="badge">Most popular</div>
+        <div class="plan-tier">Growth</div>
+        <div class="plan-price"><sup>$</sup>997</div>
+        <div class="plan-mo">/ month</div>
+        <div class="plan-rule"></div>
+        <ul class="feat-list">
+          <li>
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path class="ck" d="M2.5 7.5l3.5 3.5 6.5-7" stroke="#D4581A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            AI SMS follow-up — unlimited leads
+          </li>
+          <li>
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path class="ck" d="M2.5 7.5l3.5 3.5 6.5-7" stroke="#D4581A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            3 custom-built workflows
+          </li>
+          <li>
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path class="ck" d="M2.5 7.5l3.5 3.5 6.5-7" stroke="#D4581A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Weekly report + ongoing optimization
+          </li>
+          <li>
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path class="ck" d="M2.5 7.5l3.5 3.5 6.5-7" stroke="#D4581A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Priority support — response within 4 hrs
+          </li>
+          <li class="off">
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M3.5 11.5l8-8M3.5 3.5l8 8" stroke="#8A847C" stroke-width="1.4" stroke-linecap="round"/></svg>
+            Custom integrations
+          </li>
+        </ul>
+        <a href="#contact" class="plan-btn solid">Book now</a>
+      </div>
+
+      <!-- Scale -->
+      <div class="plan r d2">
+        <div class="plan-tier">Scale</div>
+        <div class="plan-price"><sup>$</sup>1,997</div>
+        <div class="plan-mo">/ month</div>
+        <div class="plan-rule"></div>
+        <ul class="feat-list">
+          <li>
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path class="ck" d="M2.5 7.5l3.5 3.5 6.5-7" stroke="#D4581A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Everything in Growth
+          </li>
+          <li>
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path class="ck" d="M2.5 7.5l3.5 3.5 6.5-7" stroke="#D4581A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Unlimited workflows + custom builds
+          </li>
+          <li>
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path class="ck" d="M2.5 7.5l3.5 3.5 6.5-7" stroke="#D4581A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            CRM, Stripe + third-party integrations
+          </li>
+          <li>
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path class="ck" d="M2.5 7.5l3.5 3.5 6.5-7" stroke="#D4581A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Dedicated Slack for your account
+          </li>
+          <li>
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path class="ck" d="M2.5 7.5l3.5 3.5 6.5-7" stroke="#D4581A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Same-day support response
+          </li>
+        </ul>
+        <a href="#contact" class="plan-btn outline">Get started</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- OFFER BAND -->
+<div class="offer-band">
+  <div class="offer-inner">
+    <span class="offer-tag">Limited offer</span>
+    <span class="offer-copy">Book this week — get <em>$20 off your first month</em> on any plan</span>
+    <a href="#contact" class="offer-cta">Claim it →</a>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section id="testi">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag r">Results</div>
+      <h2 class="r d1">Real businesses.<br><em>Real numbers.</em></h2>
+    </div>
+    <div class="testi-grid">
+
+      <div class="tcard r">
+        <div class="stars">
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="currentColor"><path d="M6.5 1l1.4 3.8H12L8.9 7l1.2 3.8L6.5 9 3 10.8 4.2 7 1 4.8h4.1z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="currentColor"><path d="M6.5 1l1.4 3.8H12L8.9 7l1.2 3.8L6.5 9 3 10.8 4.2 7 1 4.8h4.1z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="currentColor"><path d="M6.5 1l1.4 3.8H12L8.9 7l1.2 3.8L6.5 9 3 10.8 4.2 7 1 4.8h4.1z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="currentColor"><path d="M6.5 1l1.4 3.8H12L8.9 7l1.2 3.8L6.5 9 3 10.8 4.2 7 1 4.8h4.1z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="currentColor"><path d="M6.5 1l1.4 3.8H12L8.9 7l1.2 3.8L6.5 9 3 10.8 4.2 7 1 4.8h4.1z"/></svg>
+        </div>
+        <blockquote>"I was losing 3 or 4 jobs a week — just because I couldn't call back fast enough. The system texts every lead the second they submit. First week, I closed 6 jobs I would've lost."</blockquote>
+        <div class="tauthor">
+          <div class="avatar a-o">M</div>
+          <div>
+            <div class="tname">Mike R.</div>
+            <div class="trole">Owner — Nashville Plumbing Co.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tcard r d1">
+        <div class="stars">
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="currentColor"><path d="M6.5 1l1.4 3.8H12L8.9 7l1.2 3.8L6.5 9 3 10.8 4.2 7 1 4.8h4.1z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="currentColor"><path d="M6.5 1l1.4 3.8H12L8.9 7l1.2 3.8L6.5 9 3 10.8 4.2 7 1 4.8h4.1z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="currentColor"><path d="M6.5 1l1.4 3.8H12L8.9 7l1.2 3.8L6.5 9 3 10.8 4.2 7 1 4.8h4.1z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="currentColor"><path d="M6.5 1l1.4 3.8H12L8.9 7l1.2 3.8L6.5 9 3 10.8 4.2 7 1 4.8h4.1z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="currentColor"><path d="M6.5 1l1.4 3.8H12L8.9 7l1.2 3.8L6.5 9 3 10.8 4.2 7 1 4.8h4.1z"/></svg>
+        </div>
+        <blockquote>"I thought I couldn't afford it. Turns out I couldn't afford not to. Jacob had the whole thing running in two days. I never touched any code. My close rate went from 38% to 61%."</blockquote>
+        <div class="tauthor">
+          <div class="avatar a-b">T</div>
+          <div>
+            <div class="tname">Tanya W.</div>
+            <div class="trole">Owner — Haul It Gone Junk Removal</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tcard r d2">
+        <div class="stars">
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="currentColor"><path d="M6.5 1l1.4 3.8H12L8.9 7l1.2 3.8L6.5 9 3 10.8 4.2 7 1 4.8h4.1z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="currentColor"><path d="M6.5 1l1.4 3.8H12L8.9 7l1.2 3.8L6.5 9 3 10.8 4.2 7 1 4.8h4.1z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="currentColor"><path d="M6.5 1l1.4 3.8H12L8.9 7l1.2 3.8L6.5 9 3 10.8 4.2 7 1 4.8h4.1z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="currentColor"><path d="M6.5 1l1.4 3.8H12L8.9 7l1.2 3.8L6.5 9 3 10.8 4.2 7 1 4.8h4.1z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="currentColor"><path d="M6.5 1l1.4 3.8H12L8.9 7l1.2 3.8L6.5 9 3 10.8 4.2 7 1 4.8h4.1z"/></svg>
+        </div>
+        <blockquote>"Follow-up used to take me two hours every morning. Now it's handled before I wake up. My dispatcher stopped doing manual callbacks completely. We booked 22 more jobs last month."</blockquote>
+        <div class="tauthor">
+          <div class="avatar a-g">D</div>
+          <div>
+            <div class="tname">Derek S.</div>
+            <div class="trole">Owner — Cool Breeze HVAC</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- GUARANTEE -->
+<section id="guarantee">
+  <div class="wrap">
+    <div class="guarantee-wrap">
+      <div class="r">
+        <div class="guarantee-badge">
+          <div class="guarantee-badge-num">30</div>
+          <div class="guarantee-badge-label">Day guarantee</div>
+        </div>
+      </div>
+      <div class="guarantee-right">
+        <div class="tag r">Risk-free</div>
+        <h2 class="r d1">If it doesn't work,<br><em>you don't pay.</em></h2>
+        <p class="sec-sub r d2">We're confident enough in the system that we back every build with a 30-day guarantee. If you're not seeing results, we'll fix it or refund you. Full stop.</p>
+        <div class="guarantee-points r d3">
+          <div class="gpt">
+            <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><path d="M3 8.5l4 4 7-7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>If leads aren't being followed up in under 15 minutes within 30 days — full refund</span>
+          </div>
+          <div class="gpt">
+            <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><path d="M3 8.5l4 4 7-7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>No lock-in contracts — cancel month to month with 7 days notice</span>
+          </div>
+          <div class="gpt">
+            <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><path d="M3 8.5l4 4 7-7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>You own your data — we never lock you into a proprietary system</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag r">FAQ</div>
+      <h2 class="r d1">Questions we<br><em>always get asked.</em></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item r">
+        <button class="faq-q">
+          Do I need to be technical to use this?
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 4v10M4 9h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+        <div class="faq-a"><p>No. We build everything for you. You don't touch any code, configure any tools, or learn any software. When we hand it over, it's already running. The most technical thing you'll do is answer a few questions on our first call.</p></div>
+      </div>
+      <div class="faq-item r d1">
+        <button class="faq-q">
+          What if the AI says something wrong to a customer?
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 4v10M4 9h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+        <div class="faq-a"><p>We don't use AI to have open-ended conversations. The system sends pre-approved follow-up messages and collects information — it doesn't freestyle. Every message is reviewed and signed off by you before it goes live. You stay in control of the voice.</p></div>
+      </div>
+      <div class="faq-item r d2">
+        <button class="faq-q">
+          How long does setup take?
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 4v10M4 9h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+        <div class="faq-a"><p>Most systems go live within 5–7 days of the audit call. Complex builds with CRM integrations or custom workflows take up to 10 days. Either way, you're not waiting weeks — you'll see the system texting leads inside your first week.</p></div>
+      </div>
+      <div class="faq-item r d3">
+        <button class="faq-q">
+          What happens if I want to cancel?
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 4v10M4 9h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+        <div class="faq-a"><p>Give us 7 days notice and we stop billing. We'll also hand over everything we built — the workflows, the message templates, the integrations — so you can keep running them yourself or take them to another provider. No hostage situations.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+
+      <div class="contact-left">
+        <div class="tag r">Book now</div>
+        <h2 class="r d1">Find out what's<br><em>costing you jobs.</em></h2>
+        <p class="sec-sub r d2">One call. We'll show you exactly what we'd build and what it would pay back. No pitch deck. No pressure.</p>
+        <div class="perks r d3">
+          <div class="perk">
+            <div class="perk-ico">
+              <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><circle cx="8.5" cy="8.5" r="6" stroke="currentColor" stroke-width="1.4"/><path d="M8.5 5v4l2.5 2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </div>
+            <div class="perk-copy">
+              <strong>30-minute audit call</strong>
+              We map your workflow and find the highest-leverage fix for free.
+            </div>
+          </div>
+          <div class="perk">
+            <div class="perk-ico">
+              <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><path d="M3 8.5l4 4 7-7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="perk-copy">
+              <strong>No commitment</strong>
+              Hear the plan. Decide after. Zero obligation.
+            </div>
+          </div>
+          <div class="perk">
+            <div class="perk-ico">
+              <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><path d="M8.5 2l1.8 4.8H15l-4 3 1.5 4.8L8.5 12l-4 2.6L6 9.8 2 6.8h4.7z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="perk-copy">
+              <strong>Live in days</strong>
+              Most systems are deployed and running inside one week.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <form class="form-box r d1" id="contact-form" novalidate>
+        <div class="form-row">
+          <div class="fg">
+            <label for="f-name">Your name</label>
+            <input type="text" id="f-name" placeholder="Mike Rodriguez">
+          </div>
+          <div class="fg">
+            <label for="f-biz">Business name</label>
+            <input type="text" id="f-biz" placeholder="Rapid Plumbing LLC">
+          </div>
+        </div>
+        <div class="fg">
+          <label for="f-email">Email</label>
+          <input type="email" id="f-email" placeholder="mike@rapidplumbing.com">
+        </div>
+        <div class="fg">
+          <label for="f-trade">Type of business</label>
+          <select id="f-trade">
+            <option value="" disabled selected>Select your industry</option>
+            <option>Plumbing</option>
+            <option>Junk Removal</option>
+            <option>HVAC</option>
+            <option>Landscaping</option>
+            <option>Cleaning Services</option>
+            <option>General Contracting</option>
+            <option>Other home service</option>
+          </select>
+        </div>
+        <div class="fg" style="margin-bottom:0">
+          <label for="f-prob">Biggest problem right now</label>
+          <textarea id="f-prob" placeholder="Ex: I miss leads because I can't call back fast enough. I'm the only one doing follow-up and I'm losing jobs to competitors who respond in minutes."></textarea>
+        </div>
+        <span class="field-error" id="err-general"></span>
+        <button type="submit" class="btn-submit" id="submit-btn">Book my free call →</button>
+      </form>
+      <div class="form-box form-success" id="form-success">
+        <div class="success-ico">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M5 13l6 6 10-11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="success-title">You're booked in.</div>
+        <p class="success-sub">Jacob will reach out within 24 hours to confirm your call time. Check your inbox.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-logo">Jolar<em>AI</em></div>
+  <div class="foot-copy">© 2026 JolarAI · Nashville, TN</div>
+</footer>
+
+<script>
+(function(){
+
+  /* ── Scroll progress bar ── */
+  var bar = document.getElementById('progress-bar');
+  function updateProgress(){
+    var h = document.documentElement;
+    var pct = (h.scrollTop || document.body.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    bar.style.width = Math.min(pct,100) + '%';
+  }
+
+  /* ── Parallax on hero image ── */
+  var heroImg = document.getElementById('hero-img');
+  function updateParallax(){
+    if(!heroImg) return;
+    var scrollY = window.pageYOffset;
+    heroImg.style.setProperty('--parallax-y', (-scrollY * 0.12) + 'px');
+    heroImg.style.transform = 'scale(1.04) translateY(' + (-scrollY * 0.12) + 'px)';
+  }
+
+  /* ── Sticky bar visibility ── */
+  var stickyBar = document.getElementById('sticky-bar');
+  var pricingEl = document.getElementById('pricing');
+  function updateSticky(){
+    if(!pricingEl) return;
+    var rect = pricingEl.getBoundingClientRect();
+    if(rect.top < window.innerHeight * 0.5){
+      stickyBar.classList.add('visible');
+    }
+  }
+
+  window.addEventListener('scroll', function(){
+    updateProgress();
+    updateParallax();
+    updateSticky();
+  }, { passive: true });
+
+  /* ── Reveal on scroll ── */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.r').forEach(function(el){ io.observe(el); });
+  document.querySelectorAll('#hero .r').forEach(function(el){
+    setTimeout(function(){ el.classList.add('in'); }, 80);
+  });
+
+  /* ── Count-up on stat numbers ── */
+  var countEls = document.querySelectorAll('.num-val');
+  var counted = false;
+  var countIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting && !counted){
+        counted = true;
+        countEls.forEach(function(el){
+          var sup = el.querySelector('.num-sup');
+          var suffix = sup ? sup.textContent : '';
+          var raw = el.textContent.replace(suffix,'').trim();
+          var isFloat = raw.indexOf('.') !== -1;
+          var target = parseFloat(raw);
+          var start = 0; var dur = 1200; var startTime = null;
+          function step(ts){
+            if(!startTime) startTime = ts;
+            var progress = Math.min((ts - startTime)/dur, 1);
+            var ease = 1 - Math.pow(1-progress, 3);
+            var val = isFloat ? (start + (target-start)*ease).toFixed(1) : Math.round(start + (target-start)*ease);
+            el.textContent = val + suffix;
+            if(progress < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        });
+        countIO.disconnect();
+      }
+    });
+  }, { threshold: 0.3 });
+  var numBand = document.querySelector('.numbers-band');
+  if(numBand) countIO.observe(numBand);
+
+  /* ── Draw-on checkmarks when pricing enters view ── */
+  var planIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('revealed'); planIO.unobserve(e.target); }
+    });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('.plan').forEach(function(p){ planIO.observe(p); });
+
+  /* ── Active nav on scroll ── */
+  var sections = ['how','pricing','testi','guarantee','faq','contact'];
+  var navLinks = document.querySelectorAll('[data-nav]');
+  var secIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        navLinks.forEach(function(l){ l.classList.remove('active'); });
+        var link = document.querySelector('[data-nav="'+e.target.id+'"]');
+        if(link) link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  sections.forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) secIO.observe(el);
+  });
+
+  /* ── Hamburger / mobile nav ── */
+  var btn = document.getElementById('hamburger');
+  var mobileNav = document.getElementById('mobile-nav');
+  var hamIcon = document.getElementById('ham-icon');
+  var closeIcon = document.getElementById('close-icon');
+  var isOpen = false;
+  function closeMenu(){
+    isOpen = false;
+    mobileNav.classList.remove('open');
+    hamIcon.style.display = '';
+    closeIcon.style.display = 'none';
+    document.body.style.overflow = '';
+  }
+  btn.addEventListener('click', function(){
+    isOpen = !isOpen;
+    mobileNav.classList.toggle('open', isOpen);
+    hamIcon.style.display = isOpen ? 'none' : '';
+    closeIcon.style.display = isOpen ? '' : 'none';
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+  mobileNav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closeMenu); });
+
+  /* ── Smooth scroll with nav offset ── */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var target = document.querySelector(a.getAttribute('href'));
+      if(!target) return;
+      e.preventDefault();
+      closeMenu();
+      var offset = document.querySelector('nav').offsetHeight + 8;
+      var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+      window.scrollTo({ top: top, behavior: 'smooth' });
+    });
+  });
+
+  /* ── FAQ accordion ── */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.closest('.faq-item');
+      var wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(i){ i.classList.remove('open'); });
+      if(!wasOpen) item.classList.add('open');
+    });
+  });
+
+  /* ── Slide-in nudge (once, after pricing) ── */
+  var nudge = document.getElementById('nudge');
+  var nudgeClose = document.getElementById('nudge-close');
+  var nudgeDismissed = false;
+  var nudgeShown = false;
+  var nudgeIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting && !nudgeShown && !nudgeDismissed){
+        nudgeShown = true;
+        setTimeout(function(){ nudge.classList.add('show'); }, 600);
+        nudgeIO.disconnect();
+      }
+    });
+  }, { threshold: 0.5 });
+  if(pricingEl) nudgeIO.observe(pricingEl);
+  nudgeClose.addEventListener('click', function(){
+    nudgeDismissed = true;
+    nudge.classList.remove('show');
+  });
+  nudge.querySelector('.nudge-btn').addEventListener('click', function(){
+    nudge.classList.remove('show');
+  });
+
+  /* ── Form validation + submit ── */
+  var form = document.getElementById('contact-form');
+  var successBox = document.getElementById('form-success');
+  var submitBtn = document.getElementById('submit-btn');
+
+  function showErr(fieldId, msg){
+    var field = document.getElementById(fieldId);
+    var errEl = field.parentElement.querySelector('.field-error');
+    if(!errEl){ errEl = document.createElement('span'); errEl.className = 'field-error'; field.parentElement.appendChild(errEl); }
+    errEl.textContent = msg;
+    errEl.classList.add('show');
+    field.classList.add('err');
+  }
+  function clearErr(fieldId){
+    var field = document.getElementById(fieldId);
+    var errEl = field.parentElement.querySelector('.field-error');
+    if(errEl){ errEl.classList.remove('show'); }
+    field.classList.remove('err');
+  }
+  ['f-name','f-biz','f-email','f-trade','f-prob'].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) el.addEventListener('input', function(){ clearErr(id); });
+    if(el) el.addEventListener('change', function(){ clearErr(id); });
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var valid = true;
+    var name = document.getElementById('f-name').value.trim();
+    var biz  = document.getElementById('f-biz').value.trim();
+    var email = document.getElementById('f-email').value.trim();
+    var trade = document.getElementById('f-trade').value;
+    var prob  = document.getElementById('f-prob').value.trim();
+
+    if(!name){ showErr('f-name','Enter your name'); valid = false; }
+    if(!biz){ showErr('f-biz','Enter your business name'); valid = false; }
+    if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ showErr('f-email','Enter a valid email'); valid = false; }
+    if(!trade){ showErr('f-trade','Select your industry'); valid = false; }
+    if(!prob){ showErr('f-prob','Tell us your biggest problem'); valid = false; }
+
+    if(!valid) return;
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+
+    /* Simulate async submit — swap in real endpoint when ready */
+    setTimeout(function(){
+      form.style.display = 'none';
+      successBox.classList.add('show');
+      successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 1200);
+  });
+
+})();
+</script>
+</body>
+</html>
