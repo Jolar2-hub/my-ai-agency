@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bellstar Farm — Holistic, Biodynamic & Regenerative Farming in Lynnville, Tennessee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,900;1,9..144,300;1,9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* ── Reset ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+
+/* ── Tokens ── */
+:root{
+  --bg:#F6F1E4;
+  --bg2:#EFE7D2;
+  --panel:#FBF8EF;
+  --ink:#24311F;
+  --green:#3C5231;
+  --green-hi:#4F6B3F;
+  --terra:#C1603A;
+  --terra-hi:#D97545;
+  --gold:#C0923E;
+  --soil:#6B4F33;
+  --tmid:#5B6350;
+  --tdim:#7C8270;
+  --bd:rgba(36,49,31,.12);
+  --bdh:rgba(36,49,31,.22);
+  --nh:64px;
+  --max:1080px;
+  --g:clamp(20px,5vw,64px);
+  --py:clamp(72px,9vw,120px);
+}
+
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--g)}
+
+/* ── Grain overlay ── */
+#grain{position:fixed;inset:0;z-index:250;pointer-events:none;opacity:.05;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+
+/* ── Reveal ── */
+.r{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.r.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+
+/* ── Progress bar ── */
+#pb{position:fixed;top:0;left:0;right:0;height:3px;z-index:400;background:linear-gradient(90deg,var(--green),var(--gold));width:0%;transition:width .1s linear;pointer-events:none}
+
+/* ── Nav ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:300;height:var(--nh);background:rgba(246,241,228,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--bd)}
+.nav-inner{max-width:var(--max);margin:0 auto;padding:0 var(--g);height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.nav-logo{font-family:'Fraunces',serif;font-weight:900;font-size:19px;color:var(--ink);letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.nav-logo em{font-style:italic;font-weight:300;color:var(--terra)}
+.nav-mark{width:22px;height:22px;flex-shrink:0;color:var(--green)}
+.nav-links{display:flex;align-items:center;gap:30px;list-style:none}
+.nav-links a{font-size:13px;font-weight:500;color:var(--tmid);transition:color .18s;white-space:nowrap}
+.nav-links a:hover,.nav-links a.active{color:var(--green)}
+.ham{display:none;background:none;border:none;cursor:pointer;color:var(--tmid);padding:4px}
+.mob-nav{display:none;position:fixed;top:var(--nh);left:0;right:0;z-index:299;background:rgba(246,241,228,.98);backdrop-filter:blur(16px);border-bottom:1px solid var(--bd);padding:12px var(--g) 20px;flex-direction:column;gap:4px}
+.mob-nav.open{display:flex}
+.mob-nav a{font-size:16px;font-weight:500;color:var(--tmid);padding:12px 0;border-bottom:1px solid var(--bd)}
+@media(max-width:700px){.nav-links{display:none}.ham{display:flex}}
+
+/* ── Hero ── */
+#hero{min-height:100svh;padding-top:var(--nh);position:relative;display:flex;align-items:center;overflow:hidden;background:#2A3420}
+.hero-photo{position:absolute;inset:0;z-index:0;overflow:hidden}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 62%;transform:scale(1.06);animation:kenburns 26s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1.06) translateY(0)}to{transform:scale(1.14) translateY(-14px)}}
+.hero-overlay{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(18,22,10,.42) 0%,rgba(18,22,10,.12) 30%,rgba(18,22,10,.18) 70%,rgba(18,18,10,.6) 100%),
+    radial-gradient(ellipse 60% 50% at 82% 14%,rgba(243,210,126,.35) 0%,transparent 60%);
+}
+.hero-bird{position:absolute;color:#fff;opacity:.75;z-index:1;animation:fly 42s linear infinite;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}
+.bd1{top:16%;left:-5%;animation-delay:-4s}
+.bd2{top:21%;left:-5%;animation-delay:-16s}
+@keyframes fly{from{transform:translateX(0)}to{transform:translateX(130vw)}}
+
+.hero-body{position:relative;z-index:2;width:100%;padding:clamp(40px,8vw,90px) 0}
+.hero-center{max-width:720px;margin:0 auto;padding:0 var(--g)}
+.hero-card{
+  position:relative;
+  background:rgba(251,248,239,.92);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-radius:22px;
+  padding:clamp(32px,5vw,56px) clamp(28px,5vw,60px);
+  text-align:center;
+  box-shadow:0 36px 90px rgba(10,14,6,.45),0 1px 0 rgba(255,255,255,.5) inset;
+}
+.hero-pin{position:absolute;top:-11px;left:50%;transform:translateX(-50%);width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#E7836B,#A8472A);box-shadow:0 4px 8px rgba(0,0,0,.35);z-index:3}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:5px 14px 5px 10px;border:1px solid rgba(60,82,49,.3);border-radius:100px;background:rgba(60,82,49,.08);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:26px}
+.edot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pd 2.2s ease-in-out infinite}
+@keyframes pd{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.65)}}
+
+h1{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(40px,6.4vw,82px);line-height:1.04;letter-spacing:-.03em;color:var(--ink);margin-bottom:28px}
+h1 em{font-style:italic;font-weight:300;color:var(--terra)}
+.swash{position:relative;display:inline-block}
+.swash svg{position:absolute;left:0;bottom:-8px;width:100%;height:auto;overflow:visible;pointer-events:none}
+.swash-path{stroke-dasharray:340;stroke-dashoffset:340;animation:draw .7s cubic-bezier(.4,0,.2,1) .6s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+.hero-sub{font-size:clamp(16px,1.8vw,19px);color:var(--tmid);line-height:1.7;max-width:580px;margin:0 auto 38px}
+.hero-ctas{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+.btn-fill{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#FBF8EF;font-size:15px;font-weight:600;padding:15px 30px;border-radius:12px;box-shadow:0 10px 30px rgba(60,82,49,.28);position:relative;overflow:hidden;transition:background .18s,transform .18s,box-shadow .18s}
+.btn-fill:hover{background:var(--green-hi);transform:translateY(-2px);box-shadow:0 14px 38px rgba(60,82,49,.36)}
+.btn-text{font-size:14.5px;font-weight:600;color:var(--terra);display:flex;align-items:center;gap:6px}
+.btn-text:hover{color:var(--terra-hi)}
+
+.scrolldown{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;color:rgba(251,248,239,.85);font-size:11px;letter-spacing:.1em;text-transform:uppercase;z-index:2;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+.scrolldown svg{animation:bob 2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+.hero-wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:60px;z-index:2}
+
+/* ── Section shared ── */
+section{padding:var(--py) 0}
+.sec-head{text-align:center;margin-bottom:clamp(44px,6vw,68px)}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--terra);margin-bottom:14px}
+h2{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(30px,4vw,48px);line-height:1.08;letter-spacing:-.025em;color:var(--ink);margin-bottom:16px}
+h2 em{font-style:italic;font-weight:300;color:var(--terra)}
+.sec-sub{font-size:16px;color:var(--tmid);max-width:540px;margin:0 auto;line-height:1.7}
+h3{font-family:'Fraunces',serif;font-weight:700;font-size:20px;color:var(--ink);margin-bottom:10px;letter-spacing:-.01em}
+
+/* ── What happened band ── */
+#context{background:var(--panel);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
+.context-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.context-tag{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--terra);margin-bottom:14px}
+.context-sub{font-size:16px;color:var(--tmid);line-height:1.75;max-width:440px}
+.belief-list{display:flex;flex-direction:column;gap:0}
+.belief{display:flex;align-items:flex-start;gap:16px;padding:20px 0;border-bottom:1px solid var(--bd)}
+.belief:first-child{padding-top:0}
+.belief:last-child{border-bottom:none;padding-bottom:0}
+.belief-ico{width:38px;height:38px;flex-shrink:0;border-radius:10px;background:rgba(60,82,49,.09);border:1px solid rgba(60,82,49,.2);display:flex;align-items:center;justify-content:center;color:var(--green)}
+.belief-t{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:3px}
+.belief-d{font-size:13.5px;color:var(--tmid);line-height:1.5}
+
+/* ── Pillars ── */
+#method{background:var(--bg)}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pillar{background:var(--panel);border:1px solid var(--bd);border-radius:16px;padding:34px 28px;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s}
+.pillar:hover{transform:translateY(-5px);box-shadow:0 20px 48px rgba(36,49,31,.1);border-color:var(--bdh)}
+.pillar::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(193,96,58,.4),transparent)}
+.pillar-num{font-family:'Fraunces',serif;font-size:58px;font-weight:900;line-height:1;letter-spacing:-.04em;color:rgba(60,82,49,.09);margin-bottom:14px}
+.pillar-ico{width:44px;height:44px;border-radius:12px;background:rgba(60,82,49,.09);border:1px solid rgba(60,82,49,.2);display:flex;align-items:center;justify-content:center;color:var(--green);margin-bottom:18px}
+.pillar p{font-size:14px;color:var(--tmid);line-height:1.68}
+
+/* ── Land cards (pinned polaroids on a corkboard) ── */
+#land{background:var(--bg2);position:relative;background-image:radial-gradient(rgba(36,49,31,.05) 1px,transparent 1px);background-size:14px 14px}
+.land-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:34px 28px;padding-top:14px}
+.land-card{position:relative;border-radius:3px;overflow:visible;background:#FFFDF6;border:1px solid rgba(36,49,31,.08);min-height:290px;display:flex;flex-direction:column;cursor:default;padding:12px 12px 18px;box-shadow:0 14px 30px rgba(36,49,31,.16);transform:rotate(var(--rot,-1deg));transition:transform .25s ease,box-shadow .25s ease}
+.land-card:nth-child(1){--rot:-1.6deg}
+.land-card:nth-child(2){--rot:1.3deg}
+.land-card:nth-child(3){--rot:-1deg}
+.land-card:nth-child(4){--rot:1.7deg}
+.land-card:hover{transform:rotate(0deg) translateY(-6px);box-shadow:0 26px 48px rgba(36,49,31,.26);z-index:2}
+.land-pin{position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#E7836B,#A8472A);box-shadow:0 3px 7px rgba(0,0,0,.32);z-index:3}
+.land-art{height:170px;position:relative;overflow:hidden;flex-shrink:0;border-radius:1px}
+.land-art svg,.land-art img{width:100%;height:100%;object-fit:cover;display:block}
+.land-body{padding:16px 10px 2px;flex:1;display:flex;flex-direction:column}
+.land-body h3{font-style:italic}
+.land-why{font-size:13.5px;color:var(--tmid);line-height:1.6;max-height:0;opacity:0;overflow:hidden;transition:max-height .35s ease,opacity .3s ease,margin-top .35s ease}
+.land-card.open .land-why{max-height:160px;opacity:1;margin-top:10px}
+.land-toggle{margin-top:auto;padding-top:14px;display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--terra);background:none;border:none;cursor:pointer;align-self:flex-start}
+.land-toggle svg{transition:transform .25s ease}
+.land-card.open .land-toggle svg{transform:rotate(45deg)}
+.photo-credit{position:absolute;bottom:4px;right:8px;font-size:8.5px;color:var(--tdim);opacity:.6;letter-spacing:.02em}
+.moon-wrap{display:flex;align-items:center;gap:16px;margin-top:4px}
+.moon-disc{width:52px;height:52px;border-radius:50%;background:#EFE4C3;position:relative;flex-shrink:0;box-shadow:inset 0 0 0 1px rgba(36,49,31,.15)}
+.moon-shadow{position:absolute;inset:0;border-radius:50%;background:#2B3626;transition:transform .4s ease}
+.moon-label{font-size:13.5px;color:var(--ink);font-weight:600}
+.moon-sub{font-size:12px;color:var(--tdim)}
+
+/* ── Cycle diagram ── */
+#cycle{background:var(--bg)}
+.cycle-wrap{display:flex;justify-content:center}
+.cycle-svg{width:100%;max-width:520px}
+.cycle-ring{stroke-dasharray:4 10;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cycle-arrow{stroke-dasharray:900;stroke-dashoffset:900;transition:stroke-dashoffset 1.6s ease}
+#cycle.revealed .cycle-arrow{stroke-dashoffset:0}
+.cycle-node{cursor:default}
+.cycle-node circle{transition:r .2s ease}
+.cycle-node:hover circle{r:30}
+.cycle-label{font-family:'Inter',sans-serif;font-size:12px;font-weight:600;fill:var(--ink)}
+.cycle-center{font-family:'Fraunces',serif;font-weight:700;font-size:15px;fill:var(--terra)}
+
+/* ── Mission ── */
+#mission{background:var(--green);color:#F3EFE2}
+#mission h2{color:#fff}
+#mission h2 em{color:#F3D27E}
+#mission .tag{color:#F3D27E}
+.mission-body{max-width:680px;margin:0 auto;text-align:center}
+.mission-body p{font-size:17px;line-height:1.8;color:rgba(243,239,226,.86);margin-bottom:20px}
+.mission-body p:last-child{margin-bottom:0}
+.mission-body strong{color:#fff;font-weight:600}
+
+/* ── Glossary ── */
+#glossary{background:var(--bg)}
+.faq-list{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.faq-item{border:1px solid var(--bd);border-radius:12px;overflow:hidden;background:var(--panel);transition:border-color .2s}
+.faq-item:hover{border-color:var(--bdh)}
+.faq-q{width:100%;background:none;border:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:19px 22px;font-family:'Inter',sans-serif;font-size:15px;font-weight:600;color:var(--ink);text-align:left}
+.faq-q svg{flex-shrink:0;color:var(--terra);transition:transform .25s ease}
+.faq-item.open .faq-q svg{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s ease;padding:0 22px}
+.faq-item.open .faq-a{max-height:300px;padding:0 22px 20px}
+.faq-a p{font-size:14.5px;color:var(--tmid);line-height:1.7}
+
+/* ── Visit ── */
+#visit{position:relative;text-align:center;padding:0;min-height:460px;display:flex;align-items:center;overflow:hidden}
+.visit-photo{position:absolute;inset:0;z-index:0}
+.visit-photo img{width:100%;height:100%;object-fit:cover;object-position:center 65%}
+.visit-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,24,12,.55) 0%,rgba(20,24,12,.35) 45%,rgba(20,24,12,.65) 100%)}
+#visit .wrap{position:relative;z-index:1;padding:var(--py) var(--g)}
+#visit .tag{color:#F3D27E}
+#visit h2{color:#fff}
+#visit h2 em{color:#F3D27E}
+#visit .sec-sub{color:rgba(251,248,239,.86)}
+.visit-pin{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#fff;background:rgba(251,248,239,.14);border:1px solid rgba(251,248,239,.4);border-radius:100px;padding:7px 16px;margin-top:8px;backdrop-filter:blur(4px)}
+
+/* ── Footer ── */
+footer{border-top:1px solid var(--bd);padding:26px var(--g);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;max-width:calc(var(--max) + var(--g)*2);margin:0 auto}
+.foot-logo{font-family:'Fraunces',serif;font-weight:900;font-size:16px;color:var(--ink)}
+.foot-logo em{font-style:italic;font-weight:300;color:var(--terra)}
+.foot-copy{font-size:12px;color:var(--tdim)}
+
+/* ── Responsive ── */
+@media(max-width:860px){
+  .context-grid{grid-template-columns:1fr;gap:36px}
+  .pillars{grid-template-columns:1fr;max-width:480px;margin:0 auto}
+  .land-grid{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  footer{justify-content:center;text-align:center}
+  .hero-sun{width:100px;height:100px}
+}
+
+</style>
+</head>
+<body>
+
+<div id="pb"></div>
+<div id="grain"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">
+      <svg class="nav-mark" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.8-7-10.5A5 5 0 0112 5a5 5 0 017 5.5C19 16.2 12 21 12 21z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 9v12" stroke="currentColor" stroke-width="1.6"/></svg>
+      Bellstar <em>Farm</em>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#method" data-nav="method">Our Method</a></li>
+      <li><a href="#land" data-nav="land">The Land</a></li>
+      <li><a href="#mission" data-nav="mission">Mission</a></li>
+      <li><a href="#glossary" data-nav="glossary">Glossary</a></li>
+    </ul>
+    <button class="ham" id="ham" aria-label="Menu">
+      <svg id="hico" width="22" height="22" viewBox="0 0 22 22" fill="none"><rect y="4" width="22" height="2" rx="1" fill="currentColor"/><rect y="10" width="22" height="2" rx="1" fill="currentColor"/><rect y="16" width="22" height="2" rx="1" fill="currentColor"/></svg>
+      <svg id="cico" width="22" height="22" viewBox="0 0 22 22" fill="none" style="display:none"><path d="M4 4l14 14M18 4L4 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</nav>
+<div class="mob-nav" id="mob-nav">
+  <a href="#method">Our Method</a>
+  <a href="#land">The Land</a>
+  <a href="#mission">Mission</a>
+  <a href="#glossary">Glossary</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-photo">
+    <img src="bellstar-farm-images/hero-pasture.jpg" alt="Cattle grazing on green pasture under open sky" loading="eager">
+  </div>
+  <div class="hero-overlay"></div>
+  <svg class="hero-bird bd1" width="22" height="14" viewBox="0 0 22 14" fill="none"><path d="M1 8c3-6 6-6 10 0 4-6 7-6 10 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+  <svg class="hero-bird bd2" width="16" height="10" viewBox="0 0 22 14" fill="none"><path d="M1 8c3-6 6-6 10 0 4-6 7-6 10 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+
+  <div class="hero-body">
+    <div class="hero-center">
+      <div class="hero-card r">
+        <div class="hero-pin"></div>
+        <div class="eyebrow"><span class="edot"></span>Holistic, Biodynamic &amp; Regenerative Farm · Lynnville, Tennessee</div>
+        <h1>
+          The land doesn't need<br>more inputs.
+          <span class="swash">It needs<svg viewBox="0 0 220 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path class="swash-path" d="M4 13 C 40 4, 80 17, 120 10 S 190 3, 216 11" stroke="#C1603A" stroke-width="3.5" stroke-linecap="round" fill="none"/></svg></span>
+          <em>less interference.</em>
+        </h1>
+        <p class="hero-sub">
+          Bellstar Farm is a family-run, holistic, biodynamic, and regenerative farm on the pastures and orchards of Lynnville, Tennessee — where the herd moves the way herds always have, the fruit trees grow older every year, and the soil gets healthier every season instead of poorer.
+        </p>
+        <div class="hero-ctas">
+          <a href="#method" class="btn-fill">
+            See how we farm
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3.5 9h11M10 5l4.5 4-4.5 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#mission" class="btn-text">
+            Read our mission
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M3 7.5h9M8 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scrolldown">
+    Scroll
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 5l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+
+  <svg class="hero-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C240 80 480 0 720 24C960 48 1200 72 1440 36V80H0V40Z" fill="#FBF8EF"/></svg>
+</section>
+
+<!-- CONTEXT: what farming lost -->
+<section id="context">
+  <div class="wrap">
+    <div class="context-grid">
+      <div>
+        <div class="context-tag r">What farming lost</div>
+        <h2 class="r d1">Most farms stopped<br>being farms. <em>They became<br>supply chains.</em></h2>
+        <p class="context-sub r d2">Synthetic fertilizer instead of compost. One crop instead of a hundred. Animals that never touch open ground. Bellstar Farm exists because that trade isn't inevitable — it's a choice, and it can be made differently.</p>
+      </div>
+      <div class="belief-list r d1">
+        <div class="belief">
+          <div class="belief-ico">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2.5v13M3 7.5h12M3 10.5h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <div>
+            <div class="belief-t">Soil is the crop</div>
+            <div class="belief-d">Everything else on the farm — the grass, the herd, the orchard — is downstream of what's happening underground.</div>
+          </div>
+        </div>
+        <div class="belief">
+          <div class="belief-ico">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 3a6 6 0 100 12A6 6 0 009 3z" stroke="currentColor" stroke-width="1.5"/><path d="M9 6v3l2.5 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <div>
+            <div class="belief-t">The whole farm, as one system</div>
+            <div class="belief-d">A decision about the herd is also a decision about the orchard, the compost pile, and the next ten years — not just this quarter.</div>
+          </div>
+        </div>
+        <div class="belief">
+          <div class="belief-ico">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2.5 12l4-4.5 3 3 4-5.5 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <div class="belief-t">Better land every year, not worse</div>
+            <div class="belief-d">A farm should leave the ground healthier than it found it. If it doesn't, it isn't farming — it's withdrawing.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METHOD -->
+<section id="method">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag r">Our method</div>
+      <h2 class="r d1">Three ideas.<br><em>One living system.</em></h2>
+      <p class="sec-sub r d2">Holistic, biodynamic, regenerative, and orchard-based — not separate programs, but one way of looking at the same ground.</p>
+    </div>
+    <div class="pillars">
+
+      <div class="pillar r">
+        <div class="pillar-num">01</div>
+        <div class="pillar-ico">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M16 6a6 6 0 10-1.8 10.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M14 2v4h-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Holistic Management</h3>
+        <p>Every decision weighs the land, the animals, and the people together — never profit alone. The herd moves daily, grazing fast and dense the way wild herds always did, then resting the ground long enough to come back stronger.</p>
+      </div>
+
+      <div class="pillar r d1">
+        <div class="pillar-num">02</div>
+        <div class="pillar-ico">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M13 3a7 7 0 100 14 7.5 7.5 0 01-6-14z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Biodynamic Practice</h3>
+        <p>No synthetic fertilizer, no spray schedule. Compost, cover crops, and the rhythm of the seasons do the work — planting and harvesting with the same attention to natural cycles that farmers trusted long before chemistry replaced observation.</p>
+      </div>
+
+      <div class="pillar r d2">
+        <div class="pillar-num">03</div>
+        <div class="pillar-ico">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 18V9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M10 9C5 9 4 4 4 4s5-1 6 5zM10 9c5 0 6-5 6-5s-5-1-6 5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Orchard &amp; Perennial Systems</h3>
+        <p>Heirloom apple, peach, and pear trees grow through the pasture, not beside it. Shade for the herd, fertility for the trees, fruit for everyone — and roots that go deeper every year the farm stays in the family.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- LAND -->
+<section id="land">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag r">The land</div>
+      <h2 class="r d1">Walk the pastures.<br><em>See the orchard.</em></h2>
+      <p class="sec-sub r d2">Tap each piece of the farm to see why it's built the way it's built.</p>
+    </div>
+
+    <div class="land-grid">
+
+      <div class="land-card r">
+        <div class="land-pin"></div>
+        <div class="land-art">
+          <img src="bellstar-farm-images/pastures.jpg" alt="Fenced grazing paddocks with sheep on open pasture" loading="lazy">
+        </div>
+        <div class="land-body">
+          <h3>The Pastures</h3>
+          <p style="font-size:13.5px;color:var(--tmid)">Rotational grazing, moved to fresh ground every day.</p>
+          <div class="land-why">Dense grazing followed by long rest mimics how wild herds built topsoil for thousands of years. Every paddock comes back thicker than it left.</div>
+          <button class="land-toggle">Why<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+        </div>
+      </div>
+
+      <div class="land-card r d1">
+        <div class="land-pin"></div>
+        <div class="land-art">
+          <img src="bellstar-farm-images/orchard.jpg" alt="Row of apple trees in a green orchard under blue sky" loading="lazy">
+        </div>
+        <div class="land-body">
+          <h3>The Orchard</h3>
+          <p style="font-size:13.5px;color:var(--tmid)">Heirloom fruit trees, grown through the pasture.</p>
+          <div class="land-why">Trees and grazing animals share the same ground. The herd gets shade and windbreak, the trees get natural fertility, and the farm gets fruit it didn't have to irrigate alone.</div>
+          <button class="land-toggle">Why<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+        </div>
+      </div>
+
+      <div class="land-card r d2">
+        <div class="land-pin"></div>
+        <div class="land-art">
+          <img src="bellstar-farm-images/flock.jpg" alt="Free range chickens foraging on open pasture" loading="lazy">
+        </div>
+        <div class="land-body">
+          <h3>The Flock</h3>
+          <p style="font-size:13.5px;color:var(--tmid)">Chickens follow the herd across the pasture.</p>
+          <div class="land-why">A few days behind the cattle, the flock scratches through manure for grubs and spreads it evenly — sanitizing the pasture and fertilizing it at the same time. No tractor required.</div>
+          <button class="land-toggle">Why<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+        </div>
+      </div>
+
+      <div class="land-card r d3">
+        <div class="land-pin"></div>
+        <div class="land-art" style="background:linear-gradient(180deg,#2B3A4A 0%,#1C2531 100%)">
+          <svg viewBox="0 0 400 150" preserveAspectRatio="none" width="100%" height="100%">
+            <g fill="#F3EFE2"><circle cx="60" cy="40" r="2"/><circle cx="120" cy="25" r="1.6"/><circle cx="180" cy="55" r="2"/><circle cx="260" cy="30" r="1.6"/><circle cx="320" cy="48" r="2"/><circle cx="350" cy="20" r="1.4"/><circle cx="90" cy="80" r="1.4"/><circle cx="230" cy="90" r="1.6"/></g>
+            <circle cx="200" cy="70" r="40" fill="#F3D27E"/>
+          </svg>
+        </div>
+        <div class="land-body">
+          <h3>The Sky</h3>
+          <p style="font-size:13.5px;color:var(--tmid)">Biodynamic growers watch the sky before the calendar.</p>
+          <div class="land-why">
+            <div class="moon-wrap">
+              <div class="moon-disc"><div class="moon-shadow" id="moon-shadow"></div></div>
+              <div>
+                <div class="moon-label" id="moon-label">Loading tonight's moon…</div>
+                <div class="moon-sub">Planting and harvest timing follow this cycle.</div>
+              </div>
+            </div>
+          </div>
+          <button class="land-toggle">Tonight's phase<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CYCLE -->
+<section id="cycle">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag r">How it works</div>
+      <h2 class="r d1">A farm that<br><em>feeds itself.</em></h2>
+      <p class="sec-sub r d2">Nothing on Bellstar Farm is a dead end. Everything feeds the next thing in the circle.</p>
+    </div>
+    <div class="cycle-wrap r d2">
+      <svg class="cycle-svg" viewBox="0 0 400 400">
+        <circle class="cycle-ring" cx="200" cy="200" r="150" fill="none" stroke="rgba(36,49,31,.18)" stroke-width="1.5"/>
+        <path class="cycle-arrow" d="M200 50 A150 150 0 1 1 199 50" fill="none" stroke="#C1603A" stroke-width="2.5" stroke-linecap="round"/>
+
+        <g class="cycle-node"><circle cx="200" cy="50" r="26" fill="#FBF8EF" stroke="#3C5231" stroke-width="2"/><text x="200" y="55" text-anchor="middle" class="cycle-label">Soil</text></g>
+        <g class="cycle-node"><circle cx="350" cy="200" r="26" fill="#FBF8EF" stroke="#3C5231" stroke-width="2"/><text x="350" y="205" text-anchor="middle" class="cycle-label">Pasture</text></g>
+        <g class="cycle-node"><circle cx="200" cy="350" r="26" fill="#FBF8EF" stroke="#3C5231" stroke-width="2"/><text x="200" y="355" text-anchor="middle" class="cycle-label">Herd</text></g>
+        <g class="cycle-node"><circle cx="50" cy="200" r="26" fill="#FBF8EF" stroke="#3C5231" stroke-width="2"/><text x="50" y="205" text-anchor="middle" class="cycle-label">Compost</text></g>
+
+        <text x="200" y="196" text-anchor="middle" class="cycle-center">Bellstar</text>
+        <text x="200" y="214" text-anchor="middle" class="cycle-center">Farm</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section id="mission">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag r">Why it matters</div>
+      <h2 class="r d1">Agriculture was never<br>supposed to mean <em>extraction.</em></h2>
+    </div>
+    <div class="mission-body r d2">
+      <p>For most of history, a farm was a place that gave back more than it took — fertility built up year over year, animals that lived the way nature designed them to, food grown for the health of the eater and the health of the earth at the same time.</p>
+      <p>Somewhere along the way, farming started meaning the opposite: synthetic inputs standing in for living soil, animals crowded away from open ground, and a food system so far removed from the land that most people couldn't say where their dinner actually came from.</p>
+      <p><strong>Bellstar Farm is our answer to that.</strong> A holistic, biodynamic, regenerative farm on real Tennessee ground, trying to prove — one pasture, one orchard row, one compost pile at a time — that farming can still mean what it used to mean.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GLOSSARY -->
+<section id="glossary">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag r">In plain language</div>
+      <h2 class="r d1">The words we use,<br><em>and what they actually mean.</em></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item r">
+        <button class="faq-q">What does "holistic" mean here?<svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 4v10M4 9h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+        <div class="faq-a"><p>It means treating the farm as one connected system instead of a list of separate jobs. A decision about the herd is also a decision about the soil, the orchard, and the next decade — not just the next invoice.</p></div>
+      </div>
+      <div class="faq-item r d1">
+        <button class="faq-q">What does "biodynamic" mean here?<svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 4v10M4 9h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+        <div class="faq-a"><p>Farming without synthetic fertilizer or spray schedules. Compost, cover crops, and attention to natural and seasonal cycles replace the chemistry most modern farms rely on.</p></div>
+      </div>
+      <div class="faq-item r d2">
+        <button class="faq-q">Why grow an orchard alongside livestock?<svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 4v10M4 9h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+        <div class="faq-a"><p>Trees and grazing animals share the same ground well. The herd gets shade, the trees get natural fertility, and the farm gets a second harvest without a second field.</p></div>
+      </div>
+      <div class="faq-item r d3">
+        <button class="faq-q">Why Lynnville, Tennessee?<svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 4v10M4 9h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+        <div class="faq-a"><p>Lynnville sits on some of the most fertile ground in Middle Tennessee — deep, rich soil, four real seasons, and open pasture suited to rotational grazing and orchard growing. It's the land this farm calls home.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section id="visit">
+  <div class="visit-photo">
+    <img src="bellstar-farm-images/visit.jpg" alt="Pasture fence line with grazing animal and barn under open sky" loading="lazy">
+  </div>
+  <div class="wrap">
+    <div class="tag r">Visit</div>
+    <h2 class="r d1">Come see it<br><em>for yourself.</em></h2>
+    <p class="sec-sub r d2">Bellstar Farm sits on holistic, biodynamic, regenerative ground in Lynnville, Tennessee. The best way to understand any of this is to walk it.</p>
+    <div class="visit-pin r d3">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1.5c-2.5 0-4.5 2-4.5 4.5 0 3.4 4.5 7 4.5 7s4.5-3.6 4.5-7c0-2.5-2-4.5-4.5-4.5z" stroke="currentColor" stroke-width="1.3"/><circle cx="7" cy="6" r="1.6" stroke="currentColor" stroke-width="1.3"/></svg>
+      Lynnville, Tennessee
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="flex-direction:column;gap:10px;text-align:center;padding-top:22px">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;flex-wrap:wrap">
+    <div class="foot-logo">Bellstar <em>Farm</em></div>
+    <div class="foot-copy">Holistic, Biodynamic &amp; Regenerative · Lynnville, Tennessee</div>
+  </div>
+  <div style="font-size:10.5px;color:var(--tdim);line-height:1.7;max-width:900px">
+    Photography via Wikimedia Commons, CC BY-SA: cattle pasture by Orbitalscreams · grazing paddocks by M J Richardson · apple orchard by GlaasG50 · free range chickens by Evelyn Simak · fence &amp; pasture by Matthew T Rader, MatthewTRader.com
+  </div>
+</footer>
+
+<script>
+(function(){
+
+  /* progress bar */
+  var pb = document.getElementById('pb');
+  window.addEventListener('scroll', function(){
+    var h = document.documentElement;
+    pb.style.width = Math.min((h.scrollTop||document.body.scrollTop)/(h.scrollHeight-h.clientHeight)*100,100)+'%';
+  },{passive:true});
+
+  /* reveal */
+  var rio = new IntersectionObserver(function(e){
+    e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');rio.unobserve(x.target);}});
+  },{threshold:.12});
+  document.querySelectorAll('.r').forEach(function(el){rio.observe(el);});
+  document.querySelectorAll('#hero .r').forEach(function(el){setTimeout(function(){el.classList.add('in');},80);});
+
+  /* cycle draw-on */
+  var cycleSec = document.getElementById('cycle');
+  var cio = new IntersectionObserver(function(e){
+    e.forEach(function(x){if(x.isIntersecting){cycleSec.classList.add('revealed');cio.disconnect();}});
+  },{threshold:.3});
+  cio.observe(cycleSec);
+
+  /* active nav */
+  var navLinks=document.querySelectorAll('[data-nav]');
+  var sio=new IntersectionObserver(function(e){
+    e.forEach(function(x){
+      if(x.isIntersecting){
+        navLinks.forEach(function(l){l.classList.remove('active');});
+        var l=document.querySelector('[data-nav="'+x.target.id+'"]');
+        if(l)l.classList.add('active');
+      }
+    });
+  },{rootMargin:'-40% 0px -55% 0px'});
+  ['method','land','mission','glossary'].forEach(function(id){var el=document.getElementById(id);if(el)sio.observe(el);});
+
+  /* hamburger */
+  var hbtn=document.getElementById('ham');
+  var mnav=document.getElementById('mob-nav');
+  var hico=document.getElementById('hico');
+  var cico=document.getElementById('cico');
+  var open=false;
+  function closeMenu(){open=false;mnav.classList.remove('open');hico.style.display='';cico.style.display='none';document.body.style.overflow='';}
+  hbtn.addEventListener('click',function(){open=!open;mnav.classList.toggle('open',open);hico.style.display=open?'none':'';cico.style.display=open?'':'none';document.body.style.overflow=open?'hidden':'';});
+  mnav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeMenu);});
+
+  /* smooth scroll */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var t=document.querySelector(a.getAttribute('href'));
+      if(!t)return;
+      e.preventDefault();closeMenu();
+      var off=document.querySelector('nav').offsetHeight+8;
+      window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-off,behavior:'smooth'});
+    });
+  });
+
+  /* glossary accordion */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click',function(){
+      var item=q.closest('.faq-item');
+      var was=item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(i){i.classList.remove('open');});
+      if(!was)item.classList.add('open');
+    });
+  });
+
+  /* land card toggles */
+  document.querySelectorAll('.land-toggle').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      btn.closest('.land-card').classList.toggle('open');
+    });
+  });
+
+  /* moon phase (approximate, decorative) */
+  function moonPhase(date){
+    var synodic = 29.530588853;
+    var knownNew = Date.UTC(2000,0,6,18,14)/86400000;
+    var days = date.getTime()/86400000;
+    var phase = ((days - knownNew) % synodic) / synodic;
+    if(phase < 0) phase += 1;
+    return phase;
+  }
+  var names = [
+    [0.02,'New Moon'],[0.24,'Waxing Crescent'],[0.26,'First Quarter'],
+    [0.49,'Waxing Gibbous'],[0.51,'Full Moon'],[0.74,'Waning Gibbous'],
+    [0.76,'Last Quarter'],[0.98,'Waning Crescent'],[1.0,'New Moon']
+  ];
+  function phaseName(p){
+    for(var i=0;i<names.length;i++){ if(p<=names[i][0]) return names[i][1]; }
+    return 'New Moon';
+  }
+  var p = moonPhase(new Date());
+  var label = document.getElementById('moon-label');
+  var shadow = document.getElementById('moon-shadow');
+  if(label){
+    label.textContent = 'Tonight: ' + phaseName(p);
+    var offset = (Math.cos(p*2*Math.PI) * 60);
+    shadow.style.transform = 'translateX(' + offset + '%)';
+  }
+
+})();
+</script>
+</body>
+</html>

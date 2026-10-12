@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "hvac-dashboard",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["serve", "hvac-dashboard", "-p", "5050", "--no-clipboard"],
+      "port": 5050
+    },
+    {
+      "name": "site-root",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["serve", ".", "-p", "5051", "--no-clipboard"],
+      "port": 5051
+    }
+  ]
+}
